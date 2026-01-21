@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mentimeter Executive Academy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --menti-blue: #196CFF;
+            --menti-blue-hover: #0052D4;
+            --menti-blue-light: #EBF3FF;
+            --menti-purple: #6B4EFF;
+            --menti-purple-light: #F5F3FF;
+            --menti-teal: #00B4A0;
+            --menti-yellow: #FFB800;
+            --text-dark: #191919;
+            --text-body: #3D3D3D;
+            --text-muted: #666666;
+            --bg-light: #F7F7F7;
+            --bg-white: #FFFFFF;
+            --border-color: #E5E5E5;
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+            --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+            --shadow-lg: 0 8px 30px rgba(0,0,0,0.12);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--text-body);
+            line-height: 1.6;
+            background: var(--bg-white);
+        }
+
+        /* Navigation - Mentimeter style */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: var(--bg-white);
+            z-index: 1000;
+            padding: 0.875rem 2rem;
+            border-bottom: 1px solid var(--border-color);
+            transition: box-shadow 0.2s;
+        }
+
+        .nav.scrolled {
+            box-shadow: var(--shadow-sm);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.625rem;
+            font-weight: 700;
+            font-size: 1.25rem;
+            color: var(--text-dark);
+            text-decoration: none;
+        }
+
+        .logo svg {
+            width: 36px;
+            height: 36px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-body);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9375rem;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--menti-blue);
+        }
+
+        .nav-cta {
+            background: var(--menti-blue);
+            color: white !important;
+            padding: 0.625rem 1.25rem;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+
+        .nav-cta:hover {
+            background: var(--menti-blue-hover);
+            color: white !important;
+        }
+
+        /* Sections */
+        section {
+            padding: 6rem 2rem;
+        }
+
+        .container {
+            max-width: 1120px;
+            margin: 0 auto;
+        }
+
+        /* Hero Section - Clean Mentimeter style */
+        .hero {
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            padding-top: 6rem;
+            background: var(--bg-white);
+            position: relative;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-content {
+            max-width: 560px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--menti-blue-light);
+            color: var(--menti-blue);
+            padding: 0.5rem 1rem;
+            border-radius: 100px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 {
+            font-size: 3.25rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            color: var(--text-dark);
+            letter-spacing: -0.02em;
+        }
+
+        .hero-subhead {
+            font-size: 1.25rem;
+            color: var(--text-body);
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+
+        .hero-supporting {
+            font-size: 1rem;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+        }
+
+        .hero-image {
+            position: relative;
+        }
+
+        .hero-image-placeholder {
+            background: linear-gradient(135deg, var(--menti-blue) 0%, var(--menti-purple) 100%);
+            border-radius: 16px;
+            aspect-ratio: 4/3;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.875rem;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* Buttons - Mentimeter style */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.875rem 1.75rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1rem;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--menti-blue);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--menti-blue-hover);
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background: var(--bg-white);
+            color: var(--menti-blue);
+            border: 2px solid var(--menti-blue);
+        }
+
+        .btn-secondary:hover {
+            background: var(--menti-blue-light);
+        }
+
+        .btn-sm {
+            padding: 0.625rem 1.25rem;
+            font-size: 0.875rem;
+        }
+
+        /* Problem Section */
+        .problem {
+            background: var(--bg-light);
+        }
+
+        .problem-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: center;
+        }
+
+        .section-heading {
+            font-size: 2.5rem;
+            font-weight: 800;
+            line-height: 1.15;
+            margin-bottom: 1.5rem;
+            color: var(--text-dark);
+            letter-spacing: -0.01em;
+        }
+
+        .section-body {
+            font-size: 1.125rem;
+            color: var(--text-body);
+            line-height: 1.7;
+        }
+
+        .problem-visual-placeholder {
+            background: var(--bg-white);
+            border-radius: 16px;
+            aspect-ratio: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            color: var(--text-muted);
+            font-size: 0.875rem;
+            text-align: center;
+            padding: 2rem;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border-color);
+        }
+
+        .problem-visual-placeholder svg {
+            width: 48px;
+            height: 48px;
+            opacity: 0.4;
+        }
+
+        /* How Different Section */
+        .different {
+            background: var(--bg-white);
+        }
+
+        .different .container {
+            text-align: center;
+        }
+
+        .different .section-heading {
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .pillars {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-top: 3.5rem;
+        }
+
+        .pillar {
+            background: var(--bg-white);
+            padding: 2rem;
+            border-radius: 16px;
+            text-align: left;
+            border: 1px solid var(--border-color);
+            transition: all 0.2s ease;
+        }
+
+        .pillar:hover {
+            border-color: var(--menti-blue);
+            box-shadow: var(--shadow-md);
+            transform: translateY(-4px);
+        }
+
+        .pillar-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.25rem;
+        }
+
+        .pillar:nth-child(1) .pillar-icon {
+            background: var(--menti-blue-light);
+            color: var(--menti-blue);
+        }
+
+        .pillar:nth-child(2) .pillar-icon {
+            background: var(--menti-purple-light);
+            color: var(--menti-purple);
+        }
+
+        .pillar:nth-child(3) .pillar-icon {
+            background: #E6F7F5;
+            color: var(--menti-teal);
+        }
+
+        .pillar-icon svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        .pillar h3 {
+            font-size: 1.125rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--text-dark);
+        }
+
+        .pillar p {
+            color: var(--text-muted);
+            font-size: 0.9375rem;
+            line-height: 1.5;
+        }
+
+        /* Offerings Section */
+        .offerings {
+            background: var(--bg-light);
+        }
+
+        .offerings-header {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto 4rem;
+        }
+
+        .offering-category {
+            margin-bottom: 4rem;
+        }
+
+        .category-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .category-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--menti-blue-light);
+            color: var(--menti-blue);
+        }
+
+        .category-label {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .category-description {
+            color: var(--text-body);
+            margin-bottom: 1.5rem;
+            font-size: 1rem;
+            max-width: 640px;
+        }
+
+        /* Course Card - Featured styling */
+        .course-card {
+            background: linear-gradient(135deg, var(--menti-blue) 0%, var(--menti-purple) 100%);
+            border-radius: 20px;
+            padding: 2.5rem;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .course-card::before {
+            content: '';
+            position: absolute;
+            top: -30%;
+            right: -15%;
+            width: 50%;
+            height: 120%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+        }
+
+        .course-card-content {
+            position: relative;
+            z-index: 1;
+            display: grid;
+            grid-template-columns: 1.4fr 1fr;
+            gap: 2.5rem;
+        }
+
+        .course-card h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+        }
+
+        .course-card .subtitle {
+            opacity: 0.9;
+            margin-bottom: 1.5rem;
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        .learn-label {
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            font-size: 0.9375rem;
+        }
+
+        .learn-list {
+            list-style: none;
+        }
+
+        .learn-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.625rem;
+            margin-bottom: 0.625rem;
+            font-size: 0.9375rem;
+            line-height: 1.4;
+        }
+
+        .learn-list li svg {
+            flex-shrink: 0;
+            margin-top: 3px;
+        }
+
+        .cohort-info {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 12px;
+            padding: 1.5rem;
+        }
+
+        .cohort {
+            margin-bottom: 1.25rem;
+            padding-bottom: 1.25rem;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .cohort:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .cohort-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            opacity: 0.8;
+            margin-bottom: 0.375rem;
+            font-weight: 600;
+        }
+
+        .cohort-date {
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            font-size: 0.9375rem;
+        }
+
+        .btn-white {
+            background: white;
+            color: var(--menti-blue);
+            width: 100%;
+        }
+
+        .btn-white:hover {
+            background: #F0F0F0;
+        }
+
+        /* Masterclass Section */
+        .masterclass-section {
+            margin-top: 1rem;
+        }
+
+        .masterclass-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.25rem;
+        }
+
+        .masterclass-card {
+            background: var(--bg-white);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: all 0.2s ease;
+        }
+
+        .masterclass-card:hover {
+            border-color: var(--menti-blue);
+            box-shadow: var(--shadow-md);
+            transform: translateY(-2px);
+        }
+
+        .masterclass-card h4 {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 0.375rem;
+            color: var(--text-dark);
+        }
+
+        .masterclass-card p {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            line-height: 1.4;
+        }
+
+        .view-dates-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 1.5rem;
+            color: var(--menti-blue);
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 0.9375rem;
+            transition: gap 0.2s;
+        }
+
+        .view-dates-link:hover {
+            gap: 0.75rem;
+        }
+
+        /* Audience Section */
+        .audience {
+            background: var(--bg-white);
+        }
+
+        .audience-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: center;
+        }
+
+        .audience-visual {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .audience-card {
+            background: var(--bg-light);
+            padding: 1.5rem;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .audience-card-icon {
+            width: 40px;
+            height: 40px;
+            margin: 0 auto 0.75rem;
+            background: var(--menti-blue-light);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--menti-blue);
+        }
+
+        .audience-card span {
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--text-body);
+        }
+
+        /* Social Proof Section */
+        .social-proof {
+            background: var(--bg-white);
+        }
+
+        .social-proof .container {
+            max-width: 1000px;
+        }
+
+        .social-proof-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .social-proof-content {
+            background: var(--bg-light);
+            border-radius: 24px;
+            padding: 3.5rem;
+        }
+
+        .rating-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+            padding-bottom: 3rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .rating-number {
+            font-size: 5.5rem;
+            font-weight: 800;
+            color: var(--text-dark);
+            line-height: 1;
+            letter-spacing: -0.03em;
+        }
+
+        .rating-context {
+            text-align: left;
+        }
+
+        .rating-label {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            line-height: 1.2;
+        }
+
+        .rating-sublabel {
+            font-size: 1rem;
+            color: var(--text-muted);
+            margin-top: 0.25rem;
+        }
+
+        .testimonials {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .testimonial {
+            text-align: left;
+        }
+
+        .testimonial-quote {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--menti-blue);
+            line-height: 1;
+            margin-bottom: 1rem;
+        }
+
+        .testimonial p {
+            color: var(--text-body);
+            font-size: 1rem;
+            line-height: 1.6;
+            font-style: italic;
+        }
+
+        /* CTA Section */
+        .cta {
+            background: var(--text-dark);
+            color: white;
+            text-align: center;
+        }
+
+        .cta .section-heading {
+            color: white;
+        }
+
+        .cta .section-body {
+            color: rgba(255, 255, 255, 0.75);
+            max-width: 560px;
+            margin: 0 auto 2rem;
+        }
+
+        .cta .btn-primary {
+            background: white;
+            color: var(--text-dark);
+        }
+
+        .cta .btn-primary:hover {
+            background: #F0F0F0;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--text-dark);
+            color: rgba(255, 255, 255, 0.5);
+            padding: 1.5rem 2rem;
+            text-align: center;
+            font-size: 0.875rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .footer a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+        }
+
+        .footer a:hover {
+            color: white;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero-grid,
+            .problem-grid,
+            .audience-grid {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .section-heading {
+                font-size: 2rem;
+            }
+
+            .pillars {
+                grid-template-columns: 1fr;
+            }
+
+            .masterclass-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .course-card-content {
+                grid-template-columns: 1fr;
+            }
+
+            .testimonials {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-image {
+                order: -1;
+            }
+        }
+
+        @media (max-width: 640px) {
+            section {
+                padding: 4rem 1.25rem;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .masterclass-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .audience-visual {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .social-proof-content {
+                padding: 2rem;
+            }
+
+            .rating-row {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .rating-context {
+                text-align: center;
+            }
+
+            .rating-number {
+                font-size: 4rem;
+            }
+
+            .testimonial-quote {
+                font-size: 2rem;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(16px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-in {
+            animation: fadeInUp 0.5s ease-out forwards;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="36" height="36" rx="8" fill="#196CFF"/>
+                    <rect x="8" y="20" width="4" height="8" rx="1" fill="white"/>
+                    <rect x="14" y="14" width="4" height="14" rx="1" fill="white"/>
+                    <rect x="20" y="8" width="4" height="20" rx="1" fill="white"/>
+                </svg>
+                Mentimeter
+            </a>
+            <ul class="nav-links">
+                <li><a href="#courses">Courses</a></li>
+                <li><a href="#masterclasses">Masterclasses</a></li>
+                <li><a href="#testimonials">Testimonials</a></li>
+                <li><a href="#contact" class="nav-cta">Get in touch</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- SECTION 1: HERO -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-grid">
+                <div class="hero-content">
+                    <div class="hero-badge">
+                        <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                            <path d="M7 1l1.5 4.5H13l-3.5 2.5 1.5 4.5L7 10l-4.5 2.5 1.5-4.5L.5 5.5h4.5L7 1z" fill="currentColor"/>
+                        </svg>
+                        Executive Academy
+                    </div>
+                    <h1>Lead with curiosity to unleash collective intelligence.</h1>
+                    <p class="hero-subhead">The Mentimeter Executive Academy — premium, live education for senior leaders who want to change how they lead, not just what they know.</p>
+                    <p class="hero-supporting">Invite-only for executives at our top customers. Small cohorts. Behavior change, not knowledge transfer.</p>
+                    <a href="#courses" class="btn btn-primary">
+                        Explore programs
+                        <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                            <path d="M4 9h10m0 0l-3.5-3.5M14 9l-3.5 3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </a>
+                </div>
+                <div class="hero-image">
+                    <div class="hero-image-placeholder">
+                        <strong>Image suggestion:</strong><br><br>
+                        Diverse group of executives engaged in an interactive workshop, with a Mentimeter poll visible on screen showing real-time participation
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 2: THE PROBLEM WE SOLVE -->
+    <section class="problem">
+        <div class="container">
+            <div class="problem-grid">
+                <div>
+                    <h2 class="section-heading">Most leadership development doesn't change anything.</h2>
+                    <p class="section-body">Traditional programs fill notebooks, not calendars. Executives return to their teams with new concepts but the same habits. We take a different approach: every session is designed to shift behavior starting Monday — through frameworks grounded in cognitive neuroscience and practiced live, not just explained.</p>
+                </div>
+                <div class="problem-visual-placeholder">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                    </svg>
+                    <strong>Image suggestion:</strong><br>
+                    Visual contrast showing traditional lecture-style training vs. interactive engaged learning
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 3: HOW WE'RE DIFFERENT -->
+    <section class="different">
+        <div class="container">
+            <h2 class="section-heading">Built for leaders who want momentum.</h2>
+            <div class="pillars">
+                <div class="pillar">
+                    <div class="pillar-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/>
+                            <circle cx="9" cy="7" r="4"/>
+                            <path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/>
+                        </svg>
+                    </div>
+                    <h3>Live and participatory</h3>
+                    <p>Small cohorts of 20 or fewer where everyone contributes.</p>
+                </div>
+                <div class="pillar">
+                    <div class="pillar-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <path d="M12 16v-4M12 8h.01"/>
+                        </svg>
+                    </div>
+                    <h3>Grounded in how adults actually change</h3>
+                    <p>Cognitive neuroscience principles.</p>
+                </div>
+                <div class="pillar">
+                    <div class="pillar-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 11.08V12a10 10 0 11-5.93-9.14"/>
+                            <path d="M22 4L12 14.01l-3-3"/>
+                        </svg>
+                    </div>
+                    <h3>Immediately applicable</h3>
+                    <p>Tools and techniques ready for your next meeting.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 4: WHAT WE OFFER -->
+    <section class="offerings" id="courses">
+        <div class="container">
+            <div class="offerings-header">
+                <h2 class="section-heading">What we offer</h2>
+            </div>
+
+            <!-- Certification Courses -->
+            <div class="offering-category">
+                <div class="category-header">
+                    <div class="category-icon">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+                            <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+                        </svg>
+                    </div>
+                    <span class="category-label">Certification Courses</span>
+                </div>
+                <p class="category-description">Multi-session programs that build lasting capability in facilitation, communication, or education. 14+ hours of live learning with practice between sessions.</p>
+
+                <div class="course-card">
+                    <div class="course-card-content">
+                        <div>
+                            <h3>The Facilitative Leadership Course</h3>
+                            <p class="subtitle">A science-backed certification that helps leaders balance authority with facilitation and make smarter, more aligned decisions.</p>
+                            <p class="learn-label">You will learn:</p>
+                            <ul class="learn-list">
+                                <li>
+                                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                        <path d="M13.5 4L6 11.5 2.5 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                    A clear facilitative leadership framework
+                                </li>
+                                <li>
+                                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                        <path d="M13.5 4L6 11.5 2.5 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                    Skills to read dynamics and unlock group intelligence
+                                </li>
+                                <li>
+                                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                        <path d="M13.5 4L6 11.5 2.5 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                    Mentimeter techniques for honest, effective discussions
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="cohort-info">
+                            <div class="cohort">
+                                <p class="cohort-label">European Cohort</p>
+                                <p class="cohort-date">January 27–28 + February 17, 2026</p>
+                                <a href="#" class="btn btn-white btn-sm">Secure your spot</a>
+                            </div>
+                            <div class="cohort">
+                                <p class="cohort-label">North America Cohort</p>
+                                <p class="cohort-date">February 11–12 + March 3, 2026</p>
+                                <a href="#" class="btn btn-white btn-sm">Secure your spot</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Masterclasses -->
+            <div class="offering-category masterclass-section" id="masterclasses">
+                <div class="category-header">
+                    <div class="category-icon" style="background: var(--menti-purple-light); color: var(--menti-purple);">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="3" width="18" height="18" rx="2"/>
+                            <path d="M3 9h18M9 21V9"/>
+                        </svg>
+                    </div>
+                    <span class="category-label">Masterclasses</span>
+                </div>
+                <p class="category-description">90-minute focused sessions on specific leadership challenges — psychological safety, decision-making, change management, and more.</p>
+
+                <div class="masterclass-grid">
+                    <div class="masterclass-card">
+                        <h4>Creating Psychological Safety</h4>
+                        <p>Build teams that perform.</p>
+                    </div>
+                    <div class="masterclass-card">
+                        <h4>Decision-Making</h4>
+                        <p>From input to buy-in.</p>
+                    </div>
+                    <div class="masterclass-card">
+                        <h4>Building a High-Performing Team</h4>
+                        <p>Leading through team maturity.</p>
+                    </div>
+                    <div class="masterclass-card">
+                        <h4>In-the-Room Leadership</h4>
+                        <p>When to direct, when to facilitate.</p>
+                    </div>
+                </div>
+                <a href="#" class="view-dates-link">
+                    View upcoming dates
+                    <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                        <path d="M4 9h10m0 0l-3.5-3.5M14 9l-3.5 3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 5: WHO IT'S FOR -->
+    <section class="audience">
+        <div class="container">
+            <div class="audience-grid">
+                <div>
+                    <h2 class="section-heading">For leaders ready to lead differently.</h2>
+                    <p class="section-body">C-suite executives, VPs, and Directors at Fortune 500 companies and strategic Mentimeter customers. Leaders who already know their craft — and want to sharpen it.</p>
+                </div>
+                <div class="audience-visual">
+                    <div class="audience-card">
+                        <div class="audience-card-icon">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M16 17v-1a4 4 0 00-4-4H8a4 4 0 00-4 4v1"/>
+                                <circle cx="10" cy="7" r="3"/>
+                            </svg>
+                        </div>
+                        <span>C-Suite Leaders</span>
+                    </div>
+                    <div class="audience-card">
+                        <div class="audience-card-icon">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="3" y="3" width="14" height="14" rx="2"/>
+                                <path d="M3 8h14M8 8v9"/>
+                            </svg>
+                        </div>
+                        <span>Fortune 500</span>
+                    </div>
+                    <div class="audience-card">
+                        <div class="audience-card-icon">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M13 17v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M16 6v6M13 9h6"/>
+                                <circle cx="7" cy="5" r="3"/>
+                            </svg>
+                        </div>
+                        <span>VPs & Directors</span>
+                    </div>
+                    <div class="audience-card">
+                        <div class="audience-card-icon">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 2l-2 2-2-2M10 4v7M6 11a4 4 0 108 0"/>
+                            </svg>
+                        </div>
+                        <span>Strategic Partners</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 6: SOCIAL PROOF -->
+    <section class="social-proof" id="testimonials">
+        <div class="container">
+            <div class="social-proof-header">
+                <h2 class="section-heading">What participants say</h2>
+            </div>
+
+            <div class="social-proof-content">
+                <div class="rating-row">
+                    <span class="rating-number">8.9</span>
+                    <div class="rating-context">
+                        <div class="rating-label">out of 10</div>
+                        <div class="rating-sublabel">Average participant rating</div>
+                    </div>
+                </div>
+
+                <div class="testimonials">
+                    <div class="testimonial">
+                        <div class="testimonial-quote">"</div>
+                        <p>My most valuable takeaway is to lead with intent — have an idea of how I act, what questions I ask, and what leadership style I carry out depending on the situation.</p>
+                    </div>
+                    <div class="testimonial">
+                        <div class="testimonial-quote">"</div>
+                        <p>Leading with curiosity — by asking open questions and actively listening to unlock collective intelligence.</p>
+                    </div>
+                    <div class="testimonial">
+                        <div class="testimonial-quote">"</div>
+                        <p>I now work actively with the split of facilitative and directive in every meeting.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 7: CTA -->
+    <section class="cta" id="contact">
+        <div class="container">
+            <h2 class="section-heading">Explore what's possible.</h2>
+            <p class="section-body">The Executive Academy is invite-only, reserved for senior leaders at our Premium Touch customers. If you're curious whether it's right for your organization, reach out.</p>
+            <a href="mailto:academy@mentimeter.com" class="btn btn-primary">
+                Get in touch
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                    <path d="M4 9h10m0 0l-3.5-3.5M14 9l-3.5 3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>© 2026 Mentimeter AB. All rights reserved. · <a href="#">Privacy Policy</a> · <a href="#">Terms of Service</a></p>
+    </footer>
+
+    <script>
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Navbar shadow on scroll
+        const nav = document.querySelector('.nav');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 20) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -40px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-in');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.pillar, .masterclass-card, .testimonial, .audience-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(16px)';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
